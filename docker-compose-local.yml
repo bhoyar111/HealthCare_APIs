@@ -1,0 +1,130 @@
+version: "3.8" # Use Docker Compose file format version 3.8
+
+services:
+  # ----------------------------------------
+  # Gateway Service - Handles API Routing
+  # ----------------------------------------
+  gateway:
+    build:
+      context: ./services/gateway # Path to Dockerfile for gateway service
+    ports:
+      - "8090:8080" # Expose container's port 8080 on host
+    env_file:
+      - ./services/gateway/env/.env.local # Load environment variables from local file
+    volumes:
+      - ./services/gateway:/var/www/gateway # Mount project files into the container
+      - /var/www/gateway/node_modules # Prevent overwriting node_modules
+    restart: always # Auto-restart on failure or crash
+
+  # ----------------------------------------
+  # Auth Service - Handles Authentication
+  # ----------------------------------------
+  auth:
+    build:
+      context: ./services/auth
+    ports:
+      - "8081:8081"
+    env_file:
+      - ./services/auth/env/.env.local
+    volumes:
+      - ./services/auth:/var/www/auth
+      - /var/www/auth/node_modules
+    restart: always
+    hostname: auth-service
+
+  # ----------------------------------------
+  # Log Service - Handles user logs
+  # ----------------------------------------
+  logs:
+    build:
+      context: ./services/logs
+    ports:
+      - "8082:8082"
+    env_file:
+      - ./services/logs/env/.env.local
+    volumes:
+      - ./services/logs:/var/www/logs
+      - /var/www/logs/node_modules
+    restart: always
+    hostname: logs-service 
+  
+  # ----------------------------------------
+  # Common Service - Handles common module
+  # ----------------------------------------
+  common:
+    build:
+      context: ./services/common
+    ports:
+      - "8083:8083"
+    env_file:
+      - ./services/common/env/.env.local
+    volumes:
+      - ./services/common:/var/www/common
+      - /var/www/common/node_modules
+    restart: always
+    hostname: common-service
+
+  # ----------------------------------------
+  # Questionnaire Service - Handles questionnaire module
+  # ----------------------------------------
+  questionnaire:
+    build:
+      context: ./services/questionnaire
+    ports:
+      - "8084:8084"
+    env_file:
+      - ./services/questionnaire/env/.env.local
+    volumes:
+      - ./services/questionnaire:/var/www/questionnaire
+      - /var/www/questionnaire/node_modules
+    restart: always
+    hostname: questionnaire-service
+
+  # ----------------------------------------
+  # Subscription Service - Handles Payement module
+  # ----------------------------------------
+  subscription:
+    build:
+      context: ./services/subscription
+    ports:
+      - "8085:8085"
+    env_file:
+      - ./services/subscription/env/.env.local
+    volumes:
+      - ./services/subscription:/var/www/subscription
+      - /var/www/subscription/node_modules
+    restart: always
+    hostname: subscription-service
+
+  # ----------------------------------------
+  # Videocalling Service - Handles Video calling
+  # ----------------------------------------
+  videocalling:
+    build:
+      context: ./services/videocalling
+    ports:
+      - "8086:8086"
+    env_file:
+      - ./services/videocalling/env/.env.local
+    volumes:
+      - ./services/videocalling:/var/www/videocalling
+      - /var/www/videocalling/node_modules
+    restart: always
+    hostname: videocalling-service
+
+  # ----------------------------------------
+  # Appointment Service - Handles appointment module
+  # ----------------------------------------
+  appointment:
+    build:
+      context: ./services/appointment
+    ports:
+      - "8087:8087"
+    env_file:
+      - ./services/appointment/env/.env.local
+    volumes:
+      - ./services/appointment:/var/www/appointment
+      - /var/www/appointment/node_modules
+    restart: always
+    hostname: appointment-service
+
